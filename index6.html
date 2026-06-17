@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eco Club Podcast Hub</title>
+    <style>
+        :root {
+            --primary: #2e7d32;
+            --dark: #1b5e20;
+            --light: #f1f8e9;
+            --text: #333;
+        }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; color: var(--text); background: #fafafa; padding-bottom: 60px; }
+        header { background: var(--primary); color: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        header h2 { margin: 0; font-size: 1.4rem; }
+        nav button { background: none; border: none; color: white; font-size: 1rem; cursor: pointer; margin-left: 15px; font-weight: bold; padding: 5px 10px; border-radius: 4px; transition: 0.2s; }
+        nav button:hover { background: rgba(255,255,255,0.2); }
+        .page { display: none; padding: 2rem; max-width: 900px; margin: 0 auto; animation: fadeIn 0.4s ease; }
+        .active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .hero { text-align: center; background: var(--light); padding: 3rem 1rem; border-radius: 12px; margin-bottom: 2rem; border: 1px solid #e0ebd2; }
+        .hero h1 { color: var(--dark); margin: 0; font-size: 2.2rem; }
+        .hero p { font-size: 1.1rem; color: #555; }
+        
+        .pillar-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-top: 2rem; }
+        .pillar-card { background: white; padding: 1.5rem; border-radius: 8px; border-top: 6px solid var(--primary); box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+        .pillar-card h3 { color: var(--dark); margin-top: 0; font-size: 1.3rem; border-bottom: 1px solid #eee; padding-bottom: 8px; }
+        .pillar-card p { font-size: 0.95rem; line-height: 1.5; color: #444; }
+
+        .episode-card { display: flex; background: white; margin-bottom: 20px; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06); border: 1px solid #eee; }
+        .episode-img { width: 140px; height: 140px; object-fit: cover; background: #e0e0e0; }
+        .episode-details { padding: 1rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        .episode-details h3 { margin: 0 0 8px 0; color: var(--dark); font-size: 1.2rem; }
+        .episode-details p { margin: 0 0 10px 0; color: #666; font-size: 0.95rem; }
+        audio { width: 100%; }
+
+        form { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; flex-direction: column; gap: 15px; border: 1px solid #eee; }
+        label { font-weight: bold; color: var(--dark); }
+        input, textarea { padding: 12px; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem; font-family: inherit; }
+        input:focus, textarea:focus { border-color: var(--primary); outline: none; box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.15); }
+        button.btn { background: var(--primary); color: white; border: none; padding: 12px; border-radius: 6px; font-size: 1rem; cursor: pointer; font-weight: bold; transition: 0.2s; }
+        button.btn:hover { background: var(--dark); }
+        
+        .comment-box { background: white; padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); border: 1px solid #eee; margin-top: 2rem; }
+        .comment-item { border-bottom: 1px solid #eee; padding: 12px 0; }
+        .comment-item:last-child { border-bottom: none; }
+        .comment-item strong { color: var(--dark); }
+        .comment-item small { color: #999; float: right; }
+
+        .output-code { background: #222; color: #fff; padding: 15px; border-radius: 6px; font-family: monospace; overflow-x: auto; white-space: pre-wrap; display: none; margin-top: 15px; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h2>🌿 Eco Club Podcast Hub</h2>
+    <nav>
+        <button onclick="showPage('home')">Home</button>
+        <button onclick="showPage('pillars')">Our Objectives</button>
+        <button onclick="showPage('admin')">Admin Console</button>
+    </nav>
+</header>
+
+<div id="home" class="page active">
+    <div class="hero">
+        <h1>Voices for a Greener Tomorrow</h1>
+        <p>Listen to our official student-led podcasts on sustainability metrics within our school community.</p>
+    </div>
+    
+    <h2>Latest Episodes</h2>
+    <div id="podcast-list">
+        <div class="episode-card">
+            <img class="episode-img" src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=300" alt="Cover Graphic">
+            <div class="episode-details">
+                <div>
+                    <h3>Episode 1: Introduction to Sustainability</h3>
+                    <p>An overview of why our Eco Club is launching this broadcast series.</p>
+                </div>
+                <audio controls src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+            </div>
+        </div>
+        </div>
+
+    <div class="comment-box">
+        <h3>Listener Suggestions & Ideas</h3>
+        <form id="feedbackForm" onsubmit="handleFeedback(event)">
+            <label for="studentName">Your Name / Grade:</label>
+            <input type="text" id="studentName" placeholder="e.g., Sanduni - Grade 11" required>
+            
+            <label for="suggestionText">Suggestions or Topic Ideas:</label>
+            <textarea id="suggestionText" rows="3" placeholder="What should we talk about next?" required></textarea>
+            
+            <button type="submit" class="btn">Submit Suggestion</button>
+        </form>
+        <div id="display-suggestions" style="margin-top: 15px;"></div>
+    </div>
+</div>
+
+<div id="pillars" class="page">
+    <div class="hero">
+        <h1>Our Core Objectives</h1>
+        <p>Our initiatives are structurally anchored across three essential sustainable pillars.</p>
+    </div>
+    <div class="pillar-grid">
+        <div class="pillar-card">
+            <h3>🌱 Environmental Pillar</h3>
+            <p><strong>Carbon Footprint:</strong> Taking small, measurable actions to lower energy use and minimize resource waste around campus corridors.</p>
+            <p><strong>Healthy Diet:</strong> Raising awareness about organic nutrition, eco-friendly food production, and sustainable choices.</p>
+        </div>
+        <div class="pillar-card">
+            <h3>🤝 Social Pillar</h3>
+            <p><strong>Equality:</strong> Building opportunities where every student voice is recognized equally, regardless of background.</p>
+            <p><strong>Unity:</strong> Promoting a tight, harmonious school culture through shared community project engagement.</p>
+        </div>
+        <div class="pillar-card">
+            <h3>💰 Economic Pillar</h3>
+            <p><strong>Saving Tips:</strong> Sharing daily tips to cut unnecessary expenses and optimize student savings.</p>
+            <p><strong>On a Budget:</strong> Designing smart strategies to execute club projects successfully with low resource input.</p>
+        </div>
+    </div>
+</div>
+
+<div id="admin" class="page">
+    <h2>Admin Update Panel</h2>
+    <p>To add a new episode, fill out the details below. This tool formats the structured code segment automatically for you.</p>
+    
+    <form onsubmit="generateCode(event)">
+        <label>Admin Security Key:</label>
+        <input type="password" id="adminPass" placeholder="Enter password to access configuration" required>
+        
+        <label>Episode Title:</label>
+        <input type="text" id="epTitle" placeholder="e.g., Episode 2: Saving on a Budget" required>
+        
+        <label>Short Description:</label>
+        <textarea id="epDesc" rows="2" placeholder="Brief details about what listeners will learn..." required></textarea>
+        
+        <label>Audio Link (URL):</label>
+        <input type="url" id="epAudio" placeholder="Paste link from Spotify for Podcasters, Google Drive, or SoundCloud" required>
+        
+        <label>Cover Image Link (URL):</label>
+        <input type="url" id="epImage" value="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=300" placeholder="Image URL link" required>
+        
+        <button type="submit" class="btn">Generate Episode Code Block</button>
+    </form>
+
+    <div id="codeOutputBox" style="margin-top:20px; display:none;">
+        <h3>Success! Copy the generated code block below:</h3>
+        <p>Paste this code block directly inside your GitHub repository file right under the <code>&lt;!-- EPISODE RECORDS START HERE --&gt;</code> line.</p>
+        <div class="output-code" id="rawCodeText"></div>
+    </div>
+</div>
+
+<script>
+    function showPage(pageId) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById(pageId).classList.add('active');
+        window.scrollTo(0,0);
+    }
+
+    function handleFeedback(e) {
+        e.preventDefault();
+        const name = document.getElementById('studentName').value;
+        const msg = document.getElementById('suggestionText').value;
+        const display = document.getElementById('display-suggestions');
+        
+        const timestamp = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+        const item = `
+            <div class="comment-item">
+                <small>${timestamp}</small>
+                <strong>${name}</strong>
+                <p style="margin: 5px 0 0 0; font-size:0.95rem; color:#555;">${msg}</p>
+            </div>
+        `;
+        display.insertAdjacentHTML('afterbegin', item);
+        document.getElementById('feedbackForm').reset();
+    }
+
+    function generateCode(e) {
+        e.preventDefault();
+        const pass = document.getElementById('adminPass').value;
+        if(pass !== "eco2026") {
+            alert("Incorrect Admin Security Key.");
+            return;
+        }
+        
+        const title = document.getElementById('epTitle').value;
+        const desc = document.getElementById('epDesc').value;
+        const audio = document.getElementById('epAudio').value;
+        const img = document.getElementById('epImage').value;
+
+        const generatedHTML = `        <div class="episode-card">
+            <img class="episode-img" src="${img}" alt="Cover Graphic">
+            <div class="episode-details">
+                <div>
+                    <h3>${title}</h3>
+                    <p>${desc}</p>
+                </div>
+                <audio controls src="${audio}"></audio>
+            </div>
+        </div>`;
+
+        document.getElementById('rawCodeText').innerText = generatedHTML;
+        document.getElementById('rawCodeText').style.display = 'block';
+        document.getElementById('codeOutputBox').style.display = 'block';
+    }
+</script>
+</body>
+</html>
